@@ -10,79 +10,79 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { signIn } from 'next-auth/react'
 import { Controller, useForm } from 'react-hook-form'
 
-export default function Login () {
+export default function Login() {
 
   const form = useForm({
     defaultValues: {
-      email:"",
-      password:"",
+      email: "",
+      password: "",
     },
 
-resolver : zodResolver (loginSchema)
+    resolver: zodResolver(loginSchema)
 
   })
 
-async function handleLogin (values :LoginDataType){
-  console.log(values);
+  async function handleLogin(values: LoginDataType) {
+    console.log(values);
 
 
-//MyLogin(values)
+    //MyLogin(values)
 
-signIn("credentials",{...values,redirect:true,callbackUrl:"/"})
+    signIn("credentials", { ...values, redirect: true, callbackUrl: "/" })
 
-}
-return<>
+  }
+  return <>
     <h1>Log in</h1>
 
     <div className="max-w-5xl mx-auto p-5 bg-amber-50">
 
-<form onSubmit={form.handleSubmit(handleLogin)}>
+      <form onSubmit={form.handleSubmit(handleLogin)}>
 
 
-      <Controller
-  name="email"
-  control={form.control}
-  render={({ field, fieldState }) => (
-    <Field data-invalid={fieldState.invalid}>
-      <FieldLabel htmlFor={field.name}>Bug Title</FieldLabel>
-      <Input
-        {...field}
-        id={field.name}
-        aria-invalid={fieldState.invalid}
-        placeholder="Login button not working on mobile"
-        autoComplete="off"
-      />
-      
-      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-    </Field>
-  )}
-/>
-      <Controller
-  name="password"
-  control={form.control}
-  render={({ field, fieldState }) => (
-    <Field data-invalid={fieldState.invalid}>
-      <FieldLabel htmlFor={field.name}>Bug Title</FieldLabel>
-      <Input
-      type='password'
-        {...field}
-        id={field.name}
-        aria-invalid={fieldState.invalid}
-        placeholder="Login button not working on mobile"
-        autoComplete="off"
-      />
-      
-      {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-    </Field>
-  )}
-/>
+        <Controller
+          name="email"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Bug Title</FieldLabel>
+              <Input
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder="Login button not working on mobile"
+                autoComplete="off"
+              />
 
-<Button className='w-full my-3 cursor-pointer text-xl'>LOG IN NOW</Button>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+        <Controller
+          name="password"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <FieldLabel htmlFor={field.name}>Bug Title</FieldLabel>
+              <Input
+                type='password'
+                {...field}
+                id={field.name}
+                aria-invalid={fieldState.invalid}
+                placeholder="Login button not working on mobile"
+                autoComplete="off"
+              />
 
-</form>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+
+        <Button className='w-full my-3 cursor-pointer text-xl'>LOG IN NOW</Button>
+
+      </form>
 
     </div>
-    </>
+  </>
 }
 
 

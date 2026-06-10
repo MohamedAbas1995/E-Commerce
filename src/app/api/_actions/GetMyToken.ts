@@ -1,32 +1,34 @@
 "use server"
+
 import { decode } from "next-auth/jwt";
 import { cookies } from "next/headers";
 
-export async function GetMyToken (){
+export async function GetMyToken(): Promise<string | null> {
+    const MyCookies = await cookies();
+    const TokenFromCookies = MyCookies.get("next-auth.session-token")?.value;
 
-const MyCookies = await cookies()
+    if (!TokenFromCookies) {
+        return null;
+    }
 
-const TokenFromCookies =  MyCookies.get("next-auth.session-token")?.value
+    try {
+        const decodedToken = await decode({
+            token: TokenFromCookies,
+            secret: process.env.NEXTAUTH_SECRET!
+        });
 
-console.log("TokenFromCookies" , TokenFromCookies);
+        if (!decodedToken) {
+            return null;
+        }
 
-const decodedToken =  await decode({token : TokenFromCookies , secret : process.env.NEXTAUTH_SECRET! })
-console.log("decodedToken" , decodedToken.realTokenFromBackEnd);
+        const customToken = decodedToken.realTokenFromBackEnd;
 
-return decodedToken.realTokenFromBackEnd
- }
+        console.log("decodedToken", customToken);
 
+        return customToken || null;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    } catch (error) {
+        console.error("Error decoding token:", error);
+        return null;
+    }
+}

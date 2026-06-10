@@ -6,7 +6,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import Image from 'next/image';
 
 type SliderProps = {
-  imgList: String[] ;
+  imgList: string[] ;
    slidesPerView? : number;
   };
 

@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-
-
-export function GET() {
-    return NextResponse.json();
+export async function GET() {
+  return NextResponse.json({ message: "Success" }); 
 }
