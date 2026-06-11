@@ -1,5 +1,5 @@
 import "next-auth";
-import { DefaultSession } from "next-auth"; // هذا الجزء كان ناقصاً
+import { DefaultSession } from "next-auth"; 
 import { JWT } from "next-auth/jwt";
 
 declare module "next-auth" {
